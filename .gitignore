@@ -1,0 +1,16 @@
+# Environment / OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+npm-debug.log*
+
+# Dependencies (none — no node_modules needed for this project)
+# node_modules/

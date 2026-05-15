@@ -1,0 +1,56 @@
+flowchart TD
+    %% ─── Entry point ───────────────────────────────────────────
+    Start([Landing / Mood Picker])
+
+    %% ─── Mood selection ────────────────────────────────────────
+    Start --> MoodSelect[Choose a Mood]
+    MoodSelect --> DeepWork["🌑 Deep Work<br/>Cool · Minimal · 60min"]
+    MoodSelect --> CreativeFlow["🌀 Creative Flow<br/>Indigo · Warm · 45min"]
+    MoodSelect --> Chill["🍂 Chill<br/>Amber · Slow · 30min"]
+    MoodSelect --> Sprint["⚡ Sprint<br/>Mint · Crisp · 25min"]
+
+    %% ─── Setup ──────────────────────────────────────────────────
+    DeepWork --> Setup[Session Setup]
+    CreativeFlow --> Setup
+    Chill --> Setup
+    Sprint --> Setup
+
+    Setup --> Duration[Pick or adjust duration]
+    Duration --> TaskLabel[Optional: add a task label]
+    TaskLabel --> Launch[/Start Focus/]
+
+    %% ─── Focus mode ─────────────────────────────────────────────
+    Launch --> FocusMode[Focus Mode<br/>Ambient visual · Timer visible<br/>Controls fade after 3s]
+
+    FocusMode --> TapControls[Tap anywhere to<br/>reveal controls]
+
+    TapControls --> PauseResume{Pause or<br/>Resume?}
+    PauseResume --> |Pause| Paused[Session Paused<br/>Visual dims slightly]
+    Paused --> ResumeBtn[Resume]
+    ResumeBtn --> FocusMode
+
+    PauseResume --> |End Early| ConfirmEnd{End session early?}
+    ConfirmEnd --> |Cancel| FocusMode
+    ConfirmEnd --> |Confirm| Complete[Session Complete]
+
+    FocusMode -.-> TimerUp[Timer reaches 00:00]
+    TimerUp --> Complete
+
+    %% ─── Complete ──────────────────────────────────────────────
+    Complete --> Summary[Session Summary<br/>Duration · Mood used]
+    Summary --> Extend{Extend session?}
+    Extend --> |Yes| Extend15[Add 15 min<br/>return to Focus Mode]
+    Extend15 --> FocusMode
+    Extend -.-> |or just close| Done[/Done/]
+    Done --> Start
+
+    %% ─── History (accessible from Mood Picker) ────────────────
+    Start -.-> |bottom nav| History[Session History<br/>Total time · Mood log]
+    History --> Start
+
+    %% ─── Styling ────────────────────────────────────────────────
+    style Start fill:#1a1a2e,stroke:#e0c097,color:#e0c097
+    style Setup fill:#16213e,stroke:#7f8fa6,color:#a8b2c1
+    style FocusMode fill:#0f3460,stroke:#e0c097,color:#e0c097
+    style Complete fill:#1a1a2e,stroke:#e0c097,color:#e0c097
+    style Done fill:#1a1a2e,stroke:#533483,color:#c3a6ff
